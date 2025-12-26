@@ -1,0 +1,13 @@
+reg:username:password # register
+conn:username:IP-PORT # connect and register a new MFA app for username and save the location of MFA
+log:username:password # login
+
+otp:code:otp_code # otp
+otp:getsecret:username # retrieve user secret
+otp:generate:username # generate otp for username
+otp:verify:otp_code:username # verify otp_code
+
+res:logok # response: login successful
+res:regok # response: registeration successful
+res:err # server responded with an error
+res:connok # MFA app successfully registered with the server
