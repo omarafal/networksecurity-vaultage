@@ -50,6 +50,14 @@ def handle_log(username, password):
 
     if password_hash == input_hash:
         print("login succ")
+        otp = handle_otp("generate", [username])[1] # generate OTP for user
+
+        with open(f"users/{username}_vault.json", "r") as f:
+            record = json.load(f)
+
+        print(f"Sending to: {record["mfa_loc"]}")
+        requests.post(f'https://{record["mfa_loc"]}', data={'otp': f'{otp}'}, verify='cert.pem') # send OTP to mobile app
+
         return [200, "logok"]
 
     else:

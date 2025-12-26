@@ -82,19 +82,19 @@ def main():
                     # exit()
 
                     if body.split(":")[0] == "otp":
-                        print(f"OTP: {body.split(":")[2]}")
+                        print(f"OTP: {body.split(":")[1]}")
                     # res = handle_req(body)
 
-                    # response_body = b"res:" + str(res[1]).encode()
-                    # self.send_response(res[0])
-                    # self.send_header('Content-Length', str(len(response_body)))
-                    # self.end_headers()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/plain")
+                    self.end_headers()
+                    self.wfile.write(b"OK")
                     # self.wfile.write(response_body)
 
                 # def do_GET(self):
                 #     # print(f"[+] GET request from {self.client_address}")
 
-                #     self.send_response(200)
+                    # self.send_response(200)
                 #     self.end_headers()
                 #     self.wfile.write(b"HTTPS server is running")
 
